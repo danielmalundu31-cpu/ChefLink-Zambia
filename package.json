@@ -1,0 +1,18 @@
+{
+  "name": "cheflink-zambia",
+  "version": "1.0.0",
+  "description": "ChefLink Zambia public website and private enquiry inbox",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "admin": "node --env-file-if-exists=.env scripts/admin.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js",
+    "test": "node --test",
+    "preview": "node scripts/preview.js"
+  }
+}

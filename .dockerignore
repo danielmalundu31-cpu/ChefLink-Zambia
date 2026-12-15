@@ -1,0 +1,9 @@
+data
+.env*
+*.sqlite*
+**/*.sqlite*
+*.csv
+*.zip
+node_modules
+.git
+ChefLink-Preview.html
