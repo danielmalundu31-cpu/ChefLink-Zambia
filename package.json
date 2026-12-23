@@ -1,0 +1,19 @@
+{
+  "name": "cheflink-zambia",
+  "version": "2.0.0",
+  "description": "ChefLink Zambia website, recruitment portal and traffic reporting",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "admin": "node --env-file-if-exists=.env scripts/admin.js",
+    "host-admin": "node scripts/host-admin.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js",
+    "test": "node --test",
+    "preview": "node scripts/preview.js"
+  }
+}
