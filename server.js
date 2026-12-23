@@ -1,7 +1,7 @@
-<<<<<<< HEAD
+ HEAD
 import { platform } from './src/platform.js'
-=======
->>>>>>> origin/main
+
+origin/main
 import http from 'node:http'
 import { createReadStream, readdirSync, statSync } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
@@ -49,21 +49,21 @@ async function serveFile(req,res,{path,type}){
   if(req.method==='HEAD')return res.end()
   await pipeline(createReadStream(path,{start,end}),res)
 }
-<<<<<<< HEAD
+ HEAD
 async function body(req,maximum=12000){
-=======
+
 async function body(req){
->>>>>>> origin/main
+origin/main
   if(req.headers['content-type']?.split(';')[0]!=='application/json')throw new Problem(415,'JSON required.')
   const chunks=[]
   let size=0
   for await(const chunk of req){
     size+=chunk.length
-<<<<<<< HEAD
+HEAD
     if(size>maximum)throw new Problem(413,'Message too long.')
-=======
+
     if(size>12000)throw new Problem(413,'Message too long.')
->>>>>>> origin/main
+origin/main
     chunks.push(chunk)
   }
   try{
@@ -84,11 +84,11 @@ function limits(){
 }
 export function createApp({store=openStore(),origin='',trustProxy=false,dailyBackups=false}={}){
   if(origin && (new URL(origin).origin!==origin||!origin.startsWith('https://')))throw Error('SITE_URL must be a public HTTPS origin with no trailing slash.')
-<<<<<<< HEAD
+ HEAD
   const limit=limits(),tools=platform(store)
-=======
+
   const limit=limits()
->>>>>>> origin/main
+origin/main
   const cookie=(id,age=28800)=>`chef_session=${id}; HttpOnly; Path=/api; SameSite=Strict; Max-Age=${age}${origin?'; Secure':''}`
   let pending=0
   async function api(req,res,url){
@@ -99,7 +99,7 @@ export function createApp({store=openStore(),origin='',trustProxy=false,dailyBac
       const expected=origin||'http://'+req.headers.host
       if(req.headers.origin!==expected || req.headers['sec-fetch-site']==='cross-site')throw new Problem(403,'Please use the form on this site.')
     }
-<<<<<<< HEAD
+ HEAD
     const staffKey=/(?:^|;\s*)chef_session=([\w-]+)/.exec(req.headers.cookie||'')?.[1]
     const chefKey=/(?:^|;\s*)cl_profile=([\w-]+)/.exec(req.headers.cookie||'')?.[1]
     const csrfGuard=who=>{
@@ -157,8 +157,8 @@ export function createApp({store=openStore(),origin='',trustProxy=false,dailyBac
       csrfGuard(store.session(staffKey))
       return send(res,200,tools.manage(section,data))
     }
-=======
->>>>>>> origin/main
+
+origin/main
     if(path==='/api/enquiries'&&method==='POST'){
       limit('new:'+ip,12)
       return send(res,201,store.create(await body(req),req.headers['idempotency-key']))
@@ -209,11 +209,11 @@ export function createApp({store=openStore(),origin='',trustProxy=false,dailyBac
       if(url.pathname==='/healthz')return send(res,200,{ok:true})
       if(url.pathname==='/robots.txt')return send(res,200,'User-agent: *\nDisallow: /admin\nDisallow: /api/\n'+(origin?'Sitemap: '+origin+'/sitemap.xml\n':''),'text/plain')
       if(url.pathname==='/sitemap.xml'&&origin)return send(res,200,`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')}</urlset>`,'application/xml')
-<<<<<<< HEAD
+ HEAD
       const page=render(url,origin,tools.publicInfo(url))
-=======
+
       const page=render(url,origin)
->>>>>>> origin/main
+origin/main
       return send(res,page.status,page.body,'text/html; charset=utf-8')
     }catch(e){
       if(res.headersSent||res.destroyed)return res.destroy()
@@ -231,13 +231,13 @@ if(resolve(process.argv[1]||'')===fileURLToPath(import.meta.url)){
   const origin=process.env.SITE_URL||''
   if(process.env.NODE_ENV==='production'&&!origin)throw Error('Set SITE_URL for production. See README.md.')
   const dailyBackups=(process.env.AUTO_BACKUPS??(origin?'1':'0'))==='1'
-<<<<<<< HEAD
+HEAD
   const store=openStore()
   store.seedAdmin(process.env.ADMIN_VERIFIER)
   const server=createApp({store,origin,trustProxy:process.env.TRUST_PROXY==='1',dailyBackups})
-=======
+
   const server=createApp({origin,trustProxy:process.env.TRUST_PROXY==='1',dailyBackups})
->>>>>>> origin/main
+ origin/main
   server.listen(port,host,()=>console.log('ChefLink Zambia listening on '+(origin||'http://'+host+':'+port)))
   for(const sig of ['SIGTERM','SIGINT'])process.once(sig,()=>server.close())
 }
