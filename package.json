@@ -1,12 +1,7 @@
 {
   "name": "cheflink-zambia",
-<<<<<<< HEAD
   "version": "2.0.0",
   "description": "ChefLink Zambia website, recruitment portal and traffic reporting",
-=======
-  "version": "1.0.0",
-  "description": "ChefLink Zambia public website and private enquiry inbox",
->>>>>>> origin/main
   "private": true,
   "type": "module",
   "engines": {
@@ -16,10 +11,6 @@
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --env-file-if-exists=.env --watch server.js",
     "admin": "node --env-file-if-exists=.env scripts/admin.js",
-<<<<<<< HEAD
-    "host-admin": "node scripts/host-admin.js",
-=======
->>>>>>> origin/main
     "backup": "node --env-file-if-exists=.env scripts/backup.js",
     "test": "node --test",
     "preview": "node scripts/preview.js"
