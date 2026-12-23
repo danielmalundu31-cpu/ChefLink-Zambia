@@ -1,11 +1,18 @@
+<<<<<<< HEAD
 // Edit the public business information here. Use stable photo keys, independent of job title and display order.
+=======
+// Edit the public business information here. The team order matches page six of the profile.
+>>>>>>> origin/main
 export const company = {
   name: 'ChefLink Zambia',
   industry: 'Culinary staffing, recruitment & hospitality support',
   type: 'Service-based enterprise',
   tagline: 'Connecting Culinary Talent to Opportunity',
   location: 'Lusaka, Zambia',
+<<<<<<< HEAD
   office: 'Mr. Handsen’s office, Room 19, 8th Floor, Findeco House, Lusaka, Zambia',
+=======
+>>>>>>> origin/main
   email: 'cheflinkzambia@gmail.com',
   whatsapp: '260963703478',
   phones: ['260978295434', '260777305855', '260779727698'],
@@ -101,6 +108,7 @@ export const commitments = [
   'Strengthen Zambia’s hospitality industry.',
   'Work with professionalism and integrity.'
 ]
+<<<<<<< HEAD
 export const team = [
   ['Sir Tanazio NM','Chief Executive Officer','CEO','Sets ChefLink’s strategy, leads the organisation and oversees its management.','team-1'],
   ['Dorcus','Chief Operating Officer','COO','Oversees daily operations and coordinates work across departments.','team-6'],
@@ -110,12 +118,29 @@ export const team = [
   ['Chimunya','Marketing Officer','Marketing','Leads marketing, publicity, communications and brand promotion.','team-5'],
   ['Michael Kaonga','Vice Marketing Officer & Creative Lead','Creative','Supports marketing and leads creative content, graphics and visual communication.','michael-kaonga'],
   ['Mr. Lumba Styles','Brand Ambassador','Ambassador','Represents ChefLink Zambia and promotes the brand to the public.','lumba-styles']
+=======
+const documentation = ['Handle company documentation and records','Prepare contracts, agreements and forms','Ensure proper filing and compliance']
+const marketing = ['Manage brand visibility and communications','Oversee social media and marketing campaigns','Handle public engagement']
+export const team = [
+  ['Mr Tanazio Malunga','Chief Executive Officer','CEO',['Provide strategic leadership and vision','Oversee company direction and partnerships','Make high-level decisions']],
+  ['Mr Anthony Mbewe','Chief Operations Officer','COO',['Manage day-to-day operations','Coordinate service delivery','Ensure operational efficiency']],
+  ['Mr Austin Chitere','Chief Administration & Documentation Officer','ADO',documentation],
+  ['Mr Josphat Malunga','Vice Administration & Documentation Officer','ADO',documentation],
+  ['Mr Nchimunya Nsondo','Chief Marketing & Communications Officer','MCO',marketing],
+  ['Ms. Dorcus Malama','Vice Marketing & Communications Officer','MCO',marketing],
+  ['Ms. Jesinta Monda','Client Relations Officer','CRO',['Manage client relationships','Handle enquiries and service coordination','Ensure customer satisfaction']],
+  ['Ms. Mazuba Chizala','Finance & Accounts Officer','FAO',['Manage company finances','Handle payments, budgeting and reporting','Ensure financial transparency']]
+>>>>>>> origin/main
 ]
 export const questions = [
   ['Where does ChefLink operate?', 'We’re based in Lusaka and connect chefs with clients across Zambia. Include your town and dates so the team can check local availability.'],
   ['Can I hire a chef for just one event?', 'Yes. Choose event chefs for a wedding, party or corporate function. For a meal at home, choose private chef services. Let us know the date, location and number of guests.'],
   ['How much does a chef cost?', 'Ask for a quote with your location, dates, hours and the type of service you need. The team will confirm availability and costs with you before you agree to a placement.'],
+<<<<<<< HEAD
   ['How can I apply as a chef?', 'Open Chef account and create your profile. Go to Jobs to apply for an open role. You can apply even if you keep your profile private.'],
+=======
+  ['How can I apply as a chef?', 'Select “For chefs” and register your interest. Describe your training, work experience, preferred role and location. The team can discuss next steps and any documents needed directly with you.'],
+>>>>>>> origin/main
   ['Does an enquiry confirm my booking?', 'An enquiry starts a conversation. ChefLink will need to confirm the match, terms and availability with you.']
 ]
 export const statuses = ['New','In progress','Closed']

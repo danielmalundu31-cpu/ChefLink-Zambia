@@ -25,7 +25,11 @@ document.addEventListener('keydown',event=>{
   if(!dropdown.hidden){sub(false);drop.focus()}
   else if(nav.classList.contains('open')){mobile(false);menu.focus()}
 })
+<<<<<<< HEAD
 window.matchMedia('(max-width:1120px)').addEventListener('change',()=>mobile(false))
+=======
+window.matchMedia('(max-width:925px)').addEventListener('change',()=>mobile(false))
+>>>>>>> origin/main
 
 const hero=find('.hero')
 if(hero){
@@ -58,7 +62,11 @@ if(film){
   on(film,e=>{if(e.target===film)film.close()})
 }
 
+<<<<<<< HEAD
 // Guide responses are local. Only opening the guide is counted, never its messages.
+=======
+// Guide responses are local, with no analytics or remote chat request.
+>>>>>>> origin/main
 function guide(){
   const panel=find('#guide-panel'), launch=find('#guide-launch'), log=find('.thread')
   const invitation=find('#welcome'), form=find('#guide-form'), input=find('input',form)
@@ -105,8 +113,11 @@ function guide(){
     const [title,text]=services[id]
     say(title+'. '+text)
     choice(id==='career'?'Register interest':'Start an enquiry','/contact?service='+id)
+<<<<<<< HEAD
     if(id==='career'){choice('Create a profile','/account#register');choice('Browse jobs','/jobs')}
     else choice('Browse chefs','/chefs')
+=======
+>>>>>>> origin/main
     choice('See details',id==='career'?'/for-chefs':'/services/'+id)
   }
   function hire(){
@@ -116,9 +127,12 @@ function guide(){
   function main(){
     choice('Hire a chef',hire)
     choice('I’m a chef',()=>recommend('career'))
+<<<<<<< HEAD
     choice('Browse chefs','/chefs')
     choice('Browse jobs','/jobs')
     choice('Request staff','/hire')
+=======
+>>>>>>> origin/main
     choice('Request a quote',pricing)
     choice('About ChefLink','/about')
     choice('Talk to the team','/contact')
@@ -135,9 +149,12 @@ function guide(){
   }
   function match(text){
     const value=text.toLowerCase()
+<<<<<<< HEAD
     if(/directory|find a chef|available chef|browse chef/.test(value))return choice('Search our chef directory','/chefs')
     if(/register|sign in|profile|my account/.test(value))return choice('Open your chef account','/account')
     if(/office|findeco/.test(value)){say('Visit Mr. Handsen’s office in Room 19 on the 8th Floor of Findeco House, Lusaka.');return choice('Contact our office','/contact')}
+=======
+>>>>>>> origin/main
     if(/price|cost|quote|fee\b|charge|how much|rate\b/.test(value))return pricing()
     if(/job|work as|i['’ ]?m a chef|i am a chef|vacanc|careers?|apply|application|looking for work|training/.test(value))return recommend('career')
     if(/wedding|reception|event|party|birthday|banquet|function|guest|catering/.test(value))return recommend('event')
@@ -145,7 +162,11 @@ function guide(){
     if(/leave|temp|part.?time|short.?term|season|weekend|urgent|cover|shift|replace/.test(value))return recommend('temporary')
     if(/full.?time|permanent|hotel|lodge|café|cafe|school|restaurant|hospital/.test(value))return recommend('permanent')
     if(/address|location|where|which town|based|area|lusaka/.test(value)){
+<<<<<<< HEAD
       say('ChefLink is in Room 19 on the 8th Floor of Findeco House, Lusaka, and serves clients across Zambia. Ask the team about availability in your town.')
+=======
+      say('ChefLink is based in Lusaka and serves clients across Zambia. Ask the team about availability in your town.')
+>>>>>>> origin/main
       return choice('Contact ChefLink','/contact')
     }
     if(/phone|call|whats|email|contact|speak|human|person/.test(value)){
@@ -213,7 +234,10 @@ if(enquiry){
         '\n'+data.message
       ].filter(Boolean).join('\n')
       const url='https://wa.me/'+enquiry.dataset.number+'?text='+encodeURIComponent(text)
+<<<<<<< HEAD
       window.chefMetric?.('WhatsApp draft')
+=======
+>>>>>>> origin/main
       window.open(url,'_blank','noopener,noreferrer')
       feedback.textContent='Review your message and press Send in WhatsApp. If a new tab didn’t open, '
       const retry=document.createElement('a')

@@ -6,8 +6,13 @@ import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
 import { promisify } from 'node:util'
 import { services, statuses } from './content.js'
 
+<<<<<<< HEAD
 export const derive = promisify(scrypt)
 export const params = { N: 32768, r: 8, p: 3, maxmem: 64*1024*1024 }
+=======
+const derive = promisify(scrypt)
+const params = { N: 32768, r: 8, p: 3, maxmem: 64*1024*1024 }
+>>>>>>> origin/main
 export const digest = v => createHash('sha256').update(v).digest('hex')
 export const token = () => randomBytes(32).toString('base64url')
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -17,7 +22,11 @@ export class Problem extends Error {
   constructor(code,message){ super(message); this.code=code }
 }
 const check = (ok,text) => { if(!ok) throw new Problem(400,text) }
+<<<<<<< HEAD
 export function field(value,size,min=0){
+=======
+function field(value,size,min=0){
+>>>>>>> origin/main
   check(typeof value==='string' && value.trim().length<=size && value.trim().length>=min && !/[\0-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value),'Please check all fields and their lengths.')
   return value.trim()
 }
@@ -58,6 +67,7 @@ export function openStore(folder=dataDir){
     CREATE INDEX IF NOT EXISTS by_status ON enquiries(status,created DESC);
     CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK (id=1), salt TEXT NOT NULL, hash TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL);
+<<<<<<< HEAD
 
   `)
   const columns = 'ref,name,contact,town,date,service,message,status,created,updated'
@@ -71,6 +81,13 @@ export function openStore(folder=dataDir){
       const [salt,hash]=verifier.split(':')
       db.prepare('INSERT OR IGNORE INTO administrator VALUES (1,?,?)').run(salt,hash)
     },
+=======
+    PRAGMA user_version=1;
+  `)
+  const columns = 'ref,name,contact,town,date,service,message,status,created,updated'
+  return {
+    close:()=>db.close(),
+>>>>>>> origin/main
     async reset(password){
       const salt=token()
       const secret=(await derive(password,salt,64,params)).toString('hex')

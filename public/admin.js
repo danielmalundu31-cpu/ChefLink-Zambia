@@ -15,7 +15,10 @@ function signedIn(active){
   login.hidden=active
   desk.hidden=signout.hidden=!active
   if(!active){
+<<<<<<< HEAD
     window.closeStaffPanels?.()
+=======
+>>>>>>> origin/main
     csrf=''
     loading++
     results.replaceChildren()

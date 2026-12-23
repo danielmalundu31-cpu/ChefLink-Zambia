@@ -12,7 +12,11 @@ function cache(path){
   if(!assets[path])assets[path]=[types[extname(path)],read(path.slice(1),'base64')]
   return path
 }
+<<<<<<< HEAD
 const css=(read('style.css')+'\n'+read('platform.css')).replace(/url\("(\/fonts\/[^"]+)"\)/g,(_,path)=>`url("data:font/woff;base64,${read(path.slice(1),'base64')}")`)
+=======
+const css=read('style.css').replace(/url\("(\/fonts\/[^"]+)"\)/g,(_,path)=>`url("data:font/woff;base64,${read(path.slice(1),'base64')}")`)
+>>>>>>> origin/main
 const pages={}
 for(const path of [...routes,...['hire',...services.map(s=>s.id)].map(id=>'/contact?service='+id)]){
   const {body}=render(new URL(path,'http://preview.local'))
@@ -22,7 +26,11 @@ for(const path of [...routes,...['hire',...services.map(s=>s.id)].map(id=>'/cont
     .replace(/<button class="btn outline" type="submit" value="website">.*?<\/button>/,'')
     .replace('Choose “Send via website” to save your details in our team’s inbox.','This offline preview uses WhatsApp only. Run the full project to use the website inbox.')
     .replace('Open a draft in WhatsApp or send your enquiry to our team here.','Open a draft in WhatsApp for the team to review.')
+<<<<<<< HEAD
   pages[path]={html:html.replaceAll('href="#register"','href="#/account#register"').replaceAll('href="#login"','href="#/account#login"'),title:body.match(/<title>(.+?)<\/title>/)[1]}
+=======
+  pages[path]={html,title:body.match(/<title>(.+?)<\/title>/)[1]}
+>>>>>>> origin/main
 }
 const script=read('site.js')
   .replace("location.pathname==='/'","route==='/'")
@@ -49,11 +57,16 @@ function show(){
  controller?.abort()
  controller=new AbortController()
  const signal=controller.signal,listen=(name,fn,options)=>document.addEventListener(name,fn,{...options,signal})
+<<<<<<< HEAD
  const [route,tab]=(location.hash.slice(1)||'/').split('#')
+=======
+ const route=location.hash.slice(1)||'/'
+>>>>>>> origin/main
  const view=Object.hasOwn(pages,route)?pages[route]:pages['/']
  document.title=view.title.replaceAll('&amp;','&')+' · Offline preview'
  const app=document.getElementById('app')
  app.innerHTML=view.html.replace(/(src|href|poster)="(\\/(?:images|media)\\/[^"]+)"/g,(_,key,url)=>key+'="'+bundle[url]+'"')
+<<<<<<< HEAD
  for(const form of app.querySelectorAll('#member-login,#profile,#staffing,.find-chef')){
    for(const el of form.elements)el.disabled=true
    form.addEventListener('submit',e=>e.preventDefault())
@@ -72,6 +85,10 @@ function show(){
  app.querySelector('main').prepend(notice)
  window.scrollTo({top:0,behavior:'instant'})
  for(const a of app.querySelectorAll('a[download]'))a.download=a.href===bundle['/media/cheflink.mp4']?'cheflink.mp4':a.href===bundle['/media/cheflink-team.pdf']?'cheflink-team.pdf':'cheflink-profile.pdf'
+=======
+ window.scrollTo({top:0,behavior:'instant'})
+ for(const a of app.querySelectorAll('a[download]'))a.download=a.href===bundle['/media/cheflink.mp4']?'cheflink.mp4':'cheflink-profile.pdf'
+>>>>>>> origin/main
  ;(function(){
  ${appearance}
  })()

@@ -31,17 +31,26 @@ export const cta = (label,href,style='orange',glyph='arrow') => `<a class="btn $
 export const link = (label,href) => `<a class="link" href="${href}">${label} ${icon('arrow',18)}</a>`
 export const label = text => `<div class="label">${text}</div>`
 export const picture = (src,alt='',cls='photo',lazy=true) => `<img class="${cls}" src="/images/${src}.webp" alt="${html(alt)}" ${lazy?'loading="lazy"':'fetchpriority="high"'}>`
+<<<<<<< HEAD
 export const profile = `<a class="link" href="/media/cheflink-profile.pdf" download>Original company profile (PDF) ${icon('download',17)}</a>`
 export const list = items => `<ul class="checks">${items.map(i=>`<li>${icon('check',16)}<span>${i}</span></li>`).join('')}</ul>`
 export const brand = `<a href="/" class="brand" aria-label="ChefLink Zambia home"><img src="/images/mark.png" alt="" width="59" height="49"><span>Chef<b>Link</b><small>Zambia</small></span></a>`
 const nav = [
   ['Home','/'],['Services','/services'],['Chef directory','/chefs'],['Jobs','/jobs'],['About us','/about'],['Our team','/team']
+=======
+export const profile = `<a class="link" href="/media/cheflink-profile.pdf" download>Company profile (PDF) ${icon('download',17)}</a>`
+export const list = items => `<ul class="checks">${items.map(i=>`<li>${icon('check',16)}<span>${i}</span></li>`).join('')}</ul>`
+export const brand = `<a href="/" class="brand" aria-label="ChefLink Zambia home"><img src="/images/mark.png" alt="" width="59" height="49"><span>Chef<b>Link</b><small>Zambia</small></span></a>`
+const nav = [
+  ['Home','/'],['Services','/services'],['About us','/about'],['Our team','/team'],['For chefs','/for-chefs']
+>>>>>>> origin/main
 ]
 function header(path) {
   const links=nav.map(([title,url]) => {
     const active=path===url || url==='/services' && path.startsWith('/services/')
     const anchor=`<a href="${url}" ${active?'aria-current="page"':''}>${title}</a>`
     return url!=='/services' ? anchor : `<div class="nav-services">${anchor}<button type="button" id="drop" aria-expanded="false" aria-controls="dropmenu" aria-label="Service menu">${icon('down',15)}</button>
+<<<<<<< HEAD
       <div id="dropmenu" hidden><a href="/hire">${icon('chef')} Request staff</a>${services.map(s=>`<a href="${dest(s)}">${icon(s.icon)} ${s.name}</a>`).join('')}</div></div>`
   }).join('')
   return `<a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap bar">${brand}
@@ -50,6 +59,16 @@ function header(path) {
         <div id="theme-options" hidden><strong>Appearance</strong>${[['classic','ChefLink classic'],['garden','Royal blue'],['plum','Warm orange'],['night','Midnight']].map(([key,name])=>`<button data-theme-choice="${key}" aria-pressed="false"><i></i>${name}${icon('check',17)}</button>`).join('')}</div>
       </div></nav>
     <div class="head-actions"><a class="chef-access" href="/account">Chef account</a>${cta('Get in touch','/contact','navy','up')}<button aria-controls="navigation" aria-expanded="false" id="menu" aria-label="Toggle navigation">${icon('menu',27)}</button></div>
+=======
+      <div id="dropmenu" hidden>${services.map(s=>`<a href="${dest(s)}">${icon(s.icon)} ${s.name}</a>`).join('')}</div></div>`
+  }).join('')
+  return `<a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap bar">${brand}
+    <nav id="navigation" aria-label="Main">${links}<div class="themes">
+        <button id="theme-trigger" aria-controls="theme-options" aria-expanded="false" aria-label="Change appearance" title="Change appearance">${icon('palette',21)}<span>Appearance</span></button>
+        <div id="theme-options" hidden><strong>Appearance</strong>${[['classic','Classic orange'],['garden','Garden green'],['plum','Wild berry'],['night','Midnight']].map(([key,name])=>`<button data-theme-choice="${key}" aria-pressed="false"><i></i>${name}${icon('check',17)}</button>`).join('')}</div>
+      </div></nav>
+    <div class="head-actions">${cta('Get in touch','/contact','navy','up')}<button aria-controls="navigation" aria-expanded="false" id="menu" aria-label="Toggle navigation">${icon('menu',27)}</button></div>
+>>>>>>> origin/main
   </div></header>`
 }
 export const calls=company.phones.map(n=>`<a href="tel:+${n}">${phone(n)}</a>`).join('')
@@ -57,9 +76,15 @@ export const social=company.social.map(([name,url])=>`<a rel="noopener noreferre
 function footer(){
  return `<footer><div class="wrap">
   <div class="foot-grid"><div>${brand}<p>Connecting culinary talent to opportunity across Zambia.</p>${profile}</div>
+<<<<<<< HEAD
     <div><h3>Explore</h3>${[...nav.slice(1),['Community','/community'],['Chef account','/account'],['Request staff','/hire'],['Contact','/contact'],['Privacy','/privacy']].map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div>
     <div><h3>Services</h3>${services.map(s=>`<a href="${dest(s)}">${s.short}</a>`).join('')}</div>
     <div><h3>Contact ChefLink</h3><span>${company.office}</span><a href="mailto:${company.email}">${company.email}</a>${calls}
+=======
+    <div><h3>Explore</h3>${[...nav.slice(1),['Contact','/contact'],['Privacy','/privacy']].map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div>
+    <div><h3>Services</h3>${services.map(s=>`<a href="${dest(s)}">${s.short}</a>`).join('')}</div>
+    <div><h3>Contact ChefLink</h3><span>${company.location}</span><a href="mailto:${company.email}">${company.email}</a>${calls}
+>>>>>>> origin/main
       <a class="wlink" href="https://wa.me/${company.whatsapp}" rel="noreferrer" target="_blank">${icon('wa',18)} ${phone(company.whatsapp)}</a>
     </div>
   </div>
@@ -86,12 +111,20 @@ export function shell({title,description,content,path,origin='',admin=false,movi
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${html(title)} | ChefLink Zambia</title>
 <meta name="description" content="${html(description)}">
+<<<<<<< HEAD
 <meta name="theme-color" content="#19427C"><link rel="icon" href="/images/mark.png">
+=======
+<meta name="theme-color" content="#102541"><link rel="icon" href="/images/mark.png">
+>>>>>>> origin/main
 ${admin?'<meta name="robots" content="noindex,nofollow">':`<meta property="og:type" content="website"><meta property="og:title" content="${html(title)} | ChefLink Zambia">
 <meta property="og:description" content="${html(description)}">
 <meta property="og:image" content="${origin}/images/chef.webp">${origin?`<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">`:''}`}
 <link rel="preload" href="/fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<<<<<<< HEAD
 ${admin?'':'<script src="/appearance.js"></script>'}<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/platform.css"><script src="/${admin?'admin':'site'}.js" defer></script><script src="/${admin?'staff':'platform'}.js" defer></script></head>
+=======
+${admin?'':'<script src="/appearance.js"></script>'}<link rel="stylesheet" href="/style.css"><script src="/${admin?'admin':'site'}.js" defer></script></head>
+>>>>>>> origin/main
 <body>${admin?'':header(path)}<main id="main">${content}</main>${admin?'':footer()+guide}${movieEnabled?movie:''}</body></html>`
 }
