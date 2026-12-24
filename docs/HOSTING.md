@@ -2,21 +2,10 @@
 
 ## Choose a host
 
-<<<<<<< HEAD
-Use a single Node.js 24 server with a writable persistent local disk and an HTTPS reverse proxy. Keep one application instance attached to that disk. The website saves enquiries, staff access, chef accounts, files, jobs, applications, traffic totals and published content to SQLite, so static-only hosting and temporary serverless filesystems will lose functionality or data. If you later need multiple servers, move the database, session store and rate limits to shared infrastructure first.
-
-The public URL and hosting account belong to the site owner. This project does not publish anything automatically.
-
-## Demo first
-
-Read [the upgrade guide](UPGRADE.md) before using a host with temporary storage. In particular, redeploying may erase the previous demonstration database. The DEMO_MODE banner warns visitors to use fictional data. It does not technically block submissions. Use a restricted staging service for a private presentation.
-
-=======
 Use a single Node.js 24 server with a writable persistent local disk and an HTTPS reverse proxy. Keep one application instance attached to that disk. The website saves enquiries to SQLite, so static-only hosting and temporary serverless filesystems will lose functionality or data. If you later need multiple servers, move the database, session store and rate limits to shared infrastructure first.
 
 The public URL and hosting account belong to the site owner. This project does not publish anything automatically.
 
->>>>>>> origin/main
 ## Configure the application
 
 1. Upload the extracted source without local data or secrets. Run `npm test` before deploying. The project needs no build step or package downloads.
@@ -50,19 +39,11 @@ location / {
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_http_version 1.1;
-<<<<<<< HEAD
-    client_max_body_size 8m;
-}
-```
-
-With a single trusted proxy that always overwrites X-Real-IP and blocks direct access to the application, set TRUST_PROXY=1 so rate limits apply per visitor. Otherwise, keep it at 0. Behind a proxy with this setting off, visitors may share the proxy’s allowance. Throttling is local to the server process and resets on restart. The public form permits 12 attempts per 10 minutes per address. Staff sign-in permits eight. Chef registration and sign-in share a limit of twelve attempts per ten minutes. Adjust only after assessing real traffic. Where available, add host-level rate limiting.
-=======
     client_max_body_size 32k;
 }
 ```
 
 With a single trusted proxy that always overwrites X-Real-IP and blocks direct access to the application, set TRUST_PROXY=1 so rate limits apply per visitor. Otherwise, keep it at 0. Behind a proxy with this setting off, visitors may share the proxy’s allowance. Throttling is local to the server process and resets on restart. The public form permits 12 attempts per 10 minutes per address. Sign-in permits eight. Adjust only after assessing real traffic. Where available, add host-level rate limiting.
->>>>>>> origin/main
 
 ### Optional Docker deployment
 
@@ -84,13 +65,8 @@ Reuse the same named volume when upgrading. Keep the public domain on HTTPS. Exp
 - The public form stores only website submissions. It uses an idempotency key for safe retries with unchanged content. WhatsApp opens a prefilled conversation through wa.me. The service guide uses client-side rules and keeps each conversation in memory.
 - With SITE_URL set, automatic backups default to on. The application checks at startup and once an hour. The first check of each Lusaka calendar day creates a consistent SQLite snapshot in `DATA_DIR/backups`. Seven daily files are retained. For a separate snapshot use `npm run backup`. Manual snapshots do not rotate. A failed automatic backup logs an error, so monitor server logs and available disk space.
 - Copy snapshots to encrypted, access-controlled storage on another system. A second file on the same disk cannot protect against disk loss. Test restore procedures periodically.
-<<<<<<< HEAD
-- To restore, stop the app, preserve the entire existing data directory and create an empty replacement directory. Copy the chosen snapshot there as `cheflink.sqlite`, restore private permissions and point DATA_DIR to that directory. Run `npm run admin` to replace restored credentials and revoke restored staff sessions. With the server stopped, clear the chef_sessions table using an authorised SQLite client before reopening restored data. Restart and verify known references. Keep the prior directory isolated until the restore is verified.
-- Agree with the company on access, retention, deletion and backup rules before collecting real enquiries. Delete records from the inbox when no longer needed. Deletion does not remove previous exports or backups. Reflect the final policy in the privacy page. The contact form is intended for initial enquiries only. Chef CVs and portraits are stored as database blobs. Treat snapshots as confidential. Review all documents with appropriate malware protection and remove location metadata from photos. Include storage monitoring, new account abuse limits and retention reviews before production.
-=======
 - To restore, stop the app, preserve the entire existing data directory and create an empty replacement directory. Copy the chosen snapshot there as `cheflink.sqlite`, restore private permissions and point DATA_DIR to that directory. Run `npm run admin` to replace restored credentials and revoke restored sessions before opening the site. Restart and verify known references. Keep the prior directory isolated until the restore is verified.
 - Agree with the company on access, retention, deletion and backup rules before collecting real enquiries. Delete records from the inbox when no longer needed. Deletion does not remove previous exports or backups. Reflect the final policy in the privacy page. The public form is intended for initial enquiries only.
->>>>>>> origin/main
 
 ## Launch checks
 

@@ -1,14 +1,8 @@
-<<<<<<< HEAD
 # ChefLink Zambia · Phase 1
 
 **Upgrading from the first ZIP?** Read [the upgrade and presentation guide](docs/UPGRADE.md) before changing your existing GitHub folder or Render service. Start in a separate folder and use fictional details.
 
 A server-rendered website for a culinary staffing agency in Lusaka, Zambia. The project includes the company profile, a captioned 30-second film, a local service guide, a WhatsApp message builder and a private staff area backed by SQLite. Chefs can register, update profiles and apply for jobs. Staff can approve directory listings, publish vacancies and partner logos, and view traffic reports. The public site, admin area and API run in one Node.js process.
-=======
-# ChefLink Zambia
-
-A server-rendered website for a culinary staffing agency in Lusaka, Zambia. The project includes the company profile, a captioned 30-second film, a local service guide, a WhatsApp message builder and a private enquiry inbox backed by SQLite. The public site, admin area and API run in one Node.js process.
->>>>>>> origin/main
 
 ## Start here in VS Code
 
@@ -34,20 +28,11 @@ If PowerShell blocks the npm script, use `npm.cmd run admin` and `npm.cmd start`
 
 ## Try the main journeys
 
-<<<<<<< HEAD
-- Go to **Get in touch**, choose an event and write a test message. **Continue to WhatsApp** opens a draft addressed to **+260 963 703 478**. Check the number and wording. Press Send inside WhatsApp only when you intend to deliver the message. This route does not create an inbox record.
-- For a local database test, choose **Send via website** with a fictional contact such as `demo@example.org`. Keep the returned CL reference. Open **/admin**, search for that reference, change the status, export the list or delete the test item. The team needs to check this inbox for website enquiries. There is no external mail or WhatsApp notification service.
-- Try **Chef account → Register**, then **Staff → Verification**, **Chef directory** and **Request staff**. Open **Jobs** to apply, and **/admin → Applications** to review submissions. A submission does not confirm a job or a booking.
-- Open **/admin → Traffic** for reports. Use **Partners** to publish approved logos, descriptions and links. Read [the guide](docs/UPGRADE.md) for the complete walkthrough.
-- Open the chat icon and try “chef for my wedding”, “cover for staff leave” or “I’m looking for work”. The guide uses local matching rules, including one first-visit welcome. It has no AI subscription, no chat logs and no connection to private enquiries.
-- Select the palette icon to change between ChefLink classic, Royal blue, Warm orange and Midnight. On phones look under **Menu → Appearance**.
-=======
 - Go to **Hire a chef**, choose an event and write a test message. **Continue to WhatsApp** opens a draft addressed to **+260 963 703 478**. Check the number and wording. Press Send inside WhatsApp only when you intend to deliver the message. This route does not create an inbox record.
 - For a local database test, choose **Send via website** with a fictional contact such as `demo@example.org`. Keep the returned CL reference. Open **/admin**, search for that reference, change the status, export the list or delete the test item. The team needs to check this inbox for website enquiries. There is no external mail or WhatsApp notification service.
 - Try **For chefs → Register your interest**. This starts a career enquiry. A submission does not confirm a job or a booking.
 - Open the chat icon and try “chef for my wedding”, “cover for staff leave” or “I’m looking for work”. The guide uses local matching rules, including one first-visit welcome. It has no AI subscription, no chat logs and no connection to private enquiries.
 - Select the palette icon to change between Classic orange, Garden green, Wild berry and Midnight. On phones look under **Menu → Appearance**.
->>>>>>> origin/main
 - Select **Watch our story**. English captions are available in the video controls. The company profile PDF is linked in the footer and on the About and Contact pages.
 
 ## Owner’s quick reference
@@ -55,21 +40,12 @@ If PowerShell blocks the npm script, use `npm.cmd run admin` and `npm.cmd start`
 | Purpose | Where to look |
 | --- | --- |
 | Edit services, business contact details, executive roster or the creator line | `src/content.js` |
-<<<<<<< HEAD
-| Public page layouts and copy | `src/pages.js`, `src/ui.js`, `src/portal.js` |
-| Colour themes, mobile layout and typography | `public/style.css`, `public/platform.css`, `public/appearance.js` |
-| Guide, WhatsApp, account forms, tracking and video controls | `public/site.js`, `public/platform.js` |
-| Staff inbox and reporting | `public/admin.js`, `public/staff.js` |
-| HTTP routes, public file allowlist and API protections | `server.js` |
-| Database, validation and session logic | `src/database.js`, `src/platform.js` |
-=======
 | Public page layouts and copy | `src/pages.js` and `src/ui.js` |
 | Colour themes, mobile layout and typography | `public/style.css` and `public/appearance.js` |
 | Guide, WhatsApp draft, mobile navigation and video controls | `public/site.js` |
 | Staff inbox interface | `public/admin.js` |
 | HTTP routes, public file allowlist and API protections | `server.js` |
 | Database, validation and session logic | `src/database.js` |
->>>>>>> origin/main
 | Automatic backups | `src/snapshots.js` |
 | Photos and original profile portraits | `public/images/` |
 | Advert, captions and the nine-page company profile | `public/media/` |
