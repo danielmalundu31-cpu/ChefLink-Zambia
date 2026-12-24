@@ -86,11 +86,7 @@ export function shell({ title, description, content, path, origin = '', admin = 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${html(title)} | ChefLink Zambia</title>
 <meta name="description" content="${html(description)}">
-<<<<<<< HEAD
-<meta name="theme-color" content="#19427C"><link rel="icon" href="/images/mark.png">
-=======
 <meta name="theme-color" content="#102541"><link rel="icon" href="/images/mark.png">
->>>>>>> origin/main
 ${admin ? '<meta name="robots" content="noindex,nofollow">' : `<meta property="og:type" content="website"><meta property="og:title" content="${html(title)} | ChefLink Zambia">
 <meta property="og:description" content="${html(description)}">
 <meta property="og:image" content="${origin}/images/chef.webp">${origin ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">` : ''}`}

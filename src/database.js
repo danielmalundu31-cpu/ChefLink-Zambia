@@ -62,6 +62,7 @@ export function openStore(folder = dataDir) {
   `)
   const columns = 'ref,name,contact,town,date,service,message,status,created,updated'
   return {
+    db,
     close: () => db.close(),
     async reset(password) {
       const salt = token()

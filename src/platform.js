@@ -1,105 +1,30 @@
 import { randomUUID, timingSafeEqual } from 'node:crypto'
-import { token, digest, derive, params, field, Problem } from './database.js'
-
-export const availability = ['Available', 'By arrangement', 'Unavailable']
-export const jobTypes = ['Full-time', 'Part-time', 'Temporary', 'Private household', 'Event', 'Contract', 'Internship']
-export const sections = ['Academy', 'Championship', 'Success stories', 'Newsroom']
-export const today = () => new Date(Date.now() + 7200000).toISOString().slice(0, 10)
-const now = () => new Date().toISOString()
-const fail = (message, code = 400) => { throw new Problem(code, message) }
-const text = (v, max = 100, min = 1) => field(v ?? '', max, min)
-const line = (v, max = 100, min = 1) => text(v, max, min).replace(/\s+/g, ' ')
-const option = (v, choices) => choices.includes(v) ? v : fail('Please choose a valid option.')
-function bounded(v, n, m) {
-  if (!/^\d{1,5}$/.test(String(v)) || !['string', 'number'].includes(typeof v) || +v < n || +v > m) fail(`Enter a whole number between ${n} and ${m}.`)
-  return +v
+import { field } from './database.js'
+export const availability = ['Available', 'Unavailable']
+export const jobTypes = ['Permanent', 'Temporary', 'Event', 'Private']
+export const sections = ['News', 'Community', 'Guides']
+export function today() {
+  return new Date(Date.now() + 7200000).toISOString().slice(0, 10)
 }
-function imageType(bytes) {
-  const b = Buffer.from(bytes.subarray(0, 12))
-  if (b.subarray(0, 3).toString('hex') === 'ffd8ff') return 'image/jpeg'
-  if (b.subarray(0, 8).toString('hex') === '89504e470d0a1a0a') return 'image/png'
-  if (b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8).toString() === 'WEBP') return 'image/webp'
-}
-function file(raw, pdf = false) {
-  if (!raw) return null
-  if (typeof raw !== 'string' || !/^[\w+/]+={0,2}$/.test(raw)) fail('Invalid upload.')
-  const buf = Buffer.from(raw, 'base64')
-  if (buf.length > (pdf ? 3 : 2) * 1024 ** 2) fail(pdf ? 'CV must be under 3 MB.' : 'Image must be under 2 MB.', 413)
-  if (pdf) {
-    if (buf.subarray(0, 5).toString() !== '%PDF-' || !buf.subarray(-1024).includes('%%EOF')) fail('Select a PDF document.')
-  } else if (!imageType(buf)) fail('Upload a JPEG, PNG or WebP image.')
-  return buf
-}
-function website(v) {
-  if (!v) return ''
-  let url
-  try { url = new URL(text(v, 500)) } catch { fail('Please enter an HTTPS address.') }
-  if (url.protocol !== 'https:' || url.username || url.password) fail('Use an HTTPS link without credentials.')
-  return url.href
-}
-function profile(d) {
-  const phone = line(d.phone, 30, 0)
-  if (phone && (!/^\+?[\d ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, '')))) fail('Enter a valid phone number.')
-  return {
-    name: line(d.name, 80, 2), phone, town: line(d.town, 70, 2), qualification: line(d.qualification, 220),
-    years: bounded(d.years, 0, 80), specialities: line(d.specialities, 180, 2), about: text(d.about, 800, 10),
-    available: option(d.available, availability), consent: d.consent === true ? 1 : 0
-  }
-}
-const listing = 'id,name,town,qualification,years,specialities,about,available,photo IS NOT NULL AS hasPhoto,revision'
-const personal = listing + ',email,phone,verified,consent,cv IS NOT NULL AS hasCV,created'
-const visible = 'verified=1 AND consent=1'
-const publicJobs = 'id,title,town,kind,description,qualification,deadline,created'
-const postFields = 'id,section,title,description,link,created,published'
-const partnerFields = 'id,name,description,link,published,created'
 export function platform(store) {
-  const db = store.db
-  const run = (q, ...args) => db.prepare(q).run(...args)
-  const one = (q, ...args) => db.prepare(q).get(...args)
-  const rows = (q, ...args) => db.prepare(q).all(...args)
-  db.exec(`
-    PRAGMA foreign_keys=ON;
-    BEGIN IMMEDIATE;
-    CREATE TABLE IF NOT EXISTS chefs(
-      id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL,
-      name TEXT NOT NULL,phone TEXT NOT NULL,town TEXT NOT NULL,qualification TEXT NOT NULL,
-      years INTEGER NOT NULL,specialities TEXT NOT NULL,about TEXT NOT NULL,available TEXT NOT NULL,
-      consent INTEGER NOT NULL DEFAULT 0,verified INTEGER NOT NULL DEFAULT 0,revision INTEGER NOT NULL DEFAULT 1,
-      photo BLOB,cv BLOB,created TEXT NOT NULL,consent_time TEXT,review_time TEXT
-    );
-    CREATE INDEX IF NOT EXISTS by_directory ON chefs(verified,consent,town);
-    CREATE TABLE IF NOT EXISTS chef_sessions(
-      hash TEXT PRIMARY KEY,chef TEXT REFERENCES chefs(id) ON DELETE CASCADE,csrf TEXT NOT NULL,expires INTEGER NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS jobs(
-      id TEXT PRIMARY KEY,title TEXT NOT NULL,town TEXT NOT NULL,kind TEXT NOT NULL,
-      description TEXT NOT NULL,qualification TEXT NOT NULL,deadline TEXT NOT NULL,published INTEGER NOT NULL,created TEXT NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS by_deadline ON jobs(published,deadline);
-    CREATE TABLE IF NOT EXISTS applications(
-      id TEXT PRIMARY KEY,job TEXT REFERENCES jobs(id) ON DELETE CASCADE,chef TEXT REFERENCES chefs(id) ON DELETE CASCADE,
-      cover TEXT NOT NULL,created TEXT NOT NULL,UNIQUE(job,chef)
-    );
-    CREATE TABLE IF NOT EXISTS partners(
-      id TEXT PRIMARY KEY,name TEXT NOT NULL,description TEXT NOT NULL,link TEXT NOT NULL,
-      logo BLOB NOT NULL,published INTEGER NOT NULL,created TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS posts(
-      id TEXT PRIMARY KEY,section TEXT NOT NULL,title TEXT NOT NULL,description TEXT NOT NULL,
-      link TEXT NOT NULL,published INTEGER NOT NULL,created TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS metrics(
-      day TEXT NOT NULL,event TEXT NOT NULL,item TEXT NOT NULL,total INTEGER NOT NULL,PRIMARY KEY(day,event,item)
-    );
-    PRAGMA user_version=2;
-    COMMIT;
-  `)
+  const db = store?.db
+  if (!db) throw new Error('Store is missing db handle')
+
+  const one = (sql, ...args) => db.prepare(sql).get(...args)
+  const run = (sql, ...args) => db.prepare(sql).run(...args)
+  const rows = (sql, ...args) => db.prepare(sql).all(...args)
+
+  // Match these to your existing helpers / exports in src/database.js or src/platform.js:
+  // fail, text, line, bounded, option, profile, file, website, token, digest, derive, params,
+  // now, today, imageType, visible, partnerFields, postFields, listing, publicJobs, personal,
+  // jobTypes, sections
+
   function publicInfo(url) {
-    const path = url.pathname, q = url.searchParams, out = {}
-    if (path === '/') {
-      out.partners = rows(`SELECT ${partnerFields} FROM partners WHERE published=1 ORDER BY name`)
-      out.news = rows(`SELECT ${postFields} FROM posts WHERE published=1 ORDER BY created DESC LIMIT 3`)
-    }
+    const path = url.pathname
+    const q = url.searchParams
+    const out = {}
+    out.partners = rows(`SELECT ${partnerFields} FROM partners WHERE published=1 ORDER BY name`)
+    out.news = rows(`SELECT ${postFields} FROM posts WHERE published=1 ORDER BY created DESC LIMIT 3`)
     if (path === '/community') out.posts = rows(`SELECT ${postFields} FROM posts WHERE published=1 ORDER BY created DESC`)
     if (path === '/chefs') {
       const needle = (name, max) => String(q.get(name) || '').trim().slice(0, max)
@@ -117,6 +42,7 @@ export function platform(store) {
     if (path === '/jobs') out.jobs = rows(`SELECT ${publicJobs} FROM jobs WHERE published=1 AND deadline>=? ORDER BY deadline,created DESC`, today())
     return out
   }
+
   function chefSession(id) {
     if (!id) return
     return one('SELECT chef,csrf FROM chef_sessions WHERE hash=? AND expires>?', digest(id), Date.now())
