@@ -6,8 +6,8 @@ import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
 import { promisify } from 'node:util'
 import { services, statuses } from './content.js'
 
-const derive = promisify(scrypt)
-const params = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 }
+export const derive = promisify(scrypt)
+export const params = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 }
 export const digest = v => createHash('sha256').update(v).digest('hex')
 export const token = () => randomBytes(32).toString('base64url')
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -17,7 +17,7 @@ export class Problem extends Error {
   constructor(code, message) { super(message); this.code = code }
 }
 const check = (ok, text) => { if (!ok) throw new Problem(400, text) }
-function field(value, size, min = 0) {
+export function field(value, size, min = 0) {
   check(typeof value === 'string' && value.trim().length <= size && value.trim().length >= min && !/[\0-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value), 'Please check all fields and their lengths.')
   return value.trim()
 }
