@@ -203,7 +203,7 @@ export function createApp({ store = openStore(), origin = '', trustProxy = false
     } catch (e) {
       if (res.headersSent || res.destroyed) return res.destroy()
       if (e instanceof Problem) return send(res, e.code, { error: e.message })
-      console.error('Request failed', e.code || e.name)
+      console.error('Request failed', e)
       send(res, 500, { error: 'Something went wrong. Please try again or contact us on WhatsApp.' })
     }
   })

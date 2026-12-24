@@ -6,6 +6,12 @@ export const sections = ['News', 'Community', 'Guides']
 export function today() {
   return new Date(Date.now() + 7200000).toISOString().slice(0, 10)
 }
+const partnerFields = 'id,name,description,link,logo,published,created'
+const postFields = 'id,section,title,description,link,published,created'
+const publicJobs = 'id,title,town,kind,description,qualification,deadline,created'
+const listing = 'id,name,town,qualification,years,specialities,about,available,verified,photo IS NOT NULL AS hasPhoto'
+const personal = 'id,email,name,phone,town,qualification,years,specialities,about,available,consent,verified,revision,photo IS NOT NULL AS hasPhoto,cv IS NOT NULL AS hasCV,created,consent_time,review_time'
+const visible = "consent=1 AND verified=1 AND available<>'Unavailable'"
 export function platform(store) {
   const db = store?.db
   if (!db) throw new Error('Store is missing db handle')
