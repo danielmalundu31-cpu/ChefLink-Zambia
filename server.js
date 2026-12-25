@@ -2,7 +2,7 @@
 import { platform } from './src/platform.js'
 
 import http from 'node:http'
-import { createReadStream, readdirSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isIP } from 'node:net'
@@ -16,6 +16,8 @@ const mime = { '.webp': 'image/webp', '.png': 'image/png', '.css': 'text/css', '
 const assets = new Map()
 for (const folder of ['', 'images', 'media', 'fonts']) {
   const dir = join(root, 'public', folder)
+  // Vercel serves public/ from its CDN and leaves it out of the function bundle.
+  if (!existsSync(dir)) continue
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const type = mime[extname(entry.name)]
     if (entry.isFile() && type) assets.set('/' + (folder ? folder + '/' : '') + entry.name, { path: join(dir, entry.name), type })
@@ -73,19 +75,19 @@ function limits() {
     if (++hits.get(id).count > max) throw new Problem(429, 'Too many attempts. Please try again in ten minutes.')
   }
 }
-export function createApp({ store = openStore(), origin = '', trustProxy = false, dailyBackups = false } = {}) {
+export function createApp({ store = openStore(), origin = '', trustProxy = false, dailyBackups = false, httpsHost = false } = {}) {
   if (origin && (new URL(origin).origin !== origin || !origin.startsWith('https://'))) throw Error('SITE_URL must be a public HTTPS origin with no trailing slash.')
 
   const limit = limits(), tools = platform(store)
 
-  const cookie = (id, age = 28800) => `chef_session=${id}; HttpOnly; Path=/api; SameSite=Strict; Max-Age=${age}${origin ? '; Secure' : ''}`
+  const cookie = (id, age = 28800) => `chef_session=${id}; HttpOnly; Path=/api; SameSite=Strict; Max-Age=${age}${origin || httpsHost ? '; Secure' : ''}`
   let pending = 0
   async function api(req, res, url) {
     const path = url.pathname, method = req.method
     const forwarded = req.headers['x-real-ip']
     const ip = trustProxy && typeof forwarded === 'string' && isIP(forwarded) ? forwarded : req.socket.remoteAddress
     if (method !== 'GET') {
-      const expected = origin || 'http://' + req.headers.host
+      const expected = origin || (httpsHost ? 'https://' : 'http://') + req.headers.host
       if (req.headers.origin !== expected || req.headers['sec-fetch-site'] === 'cross-site') throw new Problem(403, 'Please use the form on this site.')
     }
     const staffKey = /(?:^|;\s*)chef_session=([\w-]+)/.exec(req.headers.cookie || '')?.[1]
@@ -211,14 +213,23 @@ export function createApp({ store = openStore(), origin = '', trustProxy = false
   server.on('close', () => { stopBackups?.(); store.close() })
   return server
 }
-if (resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)) {
-  const port = Number(process.env.PORT || 3000), host = process.env.HOST || '127.0.0.1'
+const onVercel = process.env.VERCEL === '1'
+const isMain = resolve(process.argv[1] || '') === fileURLToPath(import.meta.url)
+let server
+if (isMain || onVercel) {
   const origin = process.env.SITE_URL || ''
-  if (process.env.NODE_ENV === 'production' && !origin) throw Error('Set SITE_URL for production. See README.md.')
-  const dailyBackups = (process.env.AUTO_BACKUPS ?? (origin ? '1' : '0')) === '1'
+  if (process.env.NODE_ENV === 'production' && !origin && !onVercel) throw Error('Set SITE_URL for production. See README.md.')
+  // Vercel's /tmp is wiped between instances, so snapshots there would protect nothing.
+  const dailyBackups = !onVercel && (process.env.AUTO_BACKUPS ?? (origin ? '1' : '0')) === '1'
   const store = openStore()
   if (typeof store.seedAdmin === 'function') store.seedAdmin(process.env.ADMIN_VERIFIER)
-  const server = createApp({ store, origin, trustProxy: process.env.TRUST_PROXY === '1', dailyBackups })
-  server.listen(port, host, () => console.log('ChefLink Zambia listening on ' + (origin || 'http://' + host + ':' + port)))
-  for (const sig of ['SIGTERM', 'SIGINT']) process.once(sig, () => server.close())
+  server = createApp({ store, origin, trustProxy: onVercel || process.env.TRUST_PROXY === '1', dailyBackups, httpsHost: onVercel })
+  if (isMain) {
+    const port = Number(process.env.PORT || 3000), host = process.env.HOST || '127.0.0.1'
+    server.listen(port, host, () => console.log('ChefLink Zambia listening on ' + (origin || 'http://' + host + ':' + port)))
+    for (const sig of ['SIGTERM', 'SIGINT']) process.once(sig, () => server.close())
+  }
+}
+export default function handler(req, res) {
+  server.emit('request', req, res)
 }

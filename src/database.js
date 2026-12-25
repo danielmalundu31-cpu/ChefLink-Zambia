@@ -2,6 +2,7 @@ import { DatabaseSync, backup } from 'node:sqlite'
 import { mkdirSync, chmodSync } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { tmpdir } from 'node:os'
 import { randomBytes, createHash, timingSafeEqual, scrypt } from 'node:crypto'
 import { promisify } from 'node:util'
 import { services, statuses } from './content.js'
@@ -11,7 +12,9 @@ export const params = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 }
 export const digest = v => createHash('sha256').update(v).digest('hex')
 export const token = () => randomBytes(32).toString('base64url')
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-export const dataDir = resolve(process.env.DATA_DIR || join(root, 'data'))
+// Vercel functions can only write to /tmp, which is temporary and per instance.
+const defaultDataDir = process.env.VERCEL === '1' ? join(tmpdir(), 'cheflink') : join(root, 'data')
+export const dataDir = resolve(process.env.DATA_DIR || defaultDataDir)
 export const pageSize = 20
 export class Problem extends Error {
   constructor(code, message) { super(message); this.code = code }
