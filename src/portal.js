@@ -8,7 +8,7 @@ const img = (s, alt) => picture(s, alt, 'port-photo', false)
 const honey = '<label class="trap" aria-hidden="true">Leave empty<input tabindex="-1" name="website" autocomplete="off"></label>'
 const hint = '<p role="status" class="feedback"></p>'
 const input = (title, name, max, more = '', required = true) => `<label>${title}<input name="${name}" maxlength="${max}" ${more} ${required ? 'required' : ''}></label>`
-const demo = process.env.DEMO_MODE === '1' || (process.env.RENDER === 'true' && process.env.DEMO_MODE !== '0')
+const demo = process.env.DEMO_MODE === '1' || ((process.env.RENDER === 'true' || process.env.VERCEL === '1') && process.env.DEMO_MODE !== '0')
 export const notice = demo ? '<div class="demo">Presentation site · Use fictional details only. Demo records are temporary.</div>' : ''
 const panel = (tag, heading, desc, photo, action = '') => `<section class="port-hero hero-${photo}"><div class="wrap"><div>${label(tag)}<h1>${heading}</h1><p>${desc}</p>${action}</div>${img(photo, '')}</div></section>`
 export function quickLinks() {
